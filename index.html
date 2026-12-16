@@ -133,6 +133,10 @@ li:not(.open)>ul{display:none}
 .exp{margin:12px 0 4px;border:1px solid var(--line);border-left:4px solid #d4a017;border-radius:10px;background:light-dark(#fffaf0,#262116);padding:8px 14px}
 .exp summary{cursor:pointer;font-weight:700;font-size:14px;color:light-dark(#8a6300,#e6c15a);padding:2px 0;min-height:28px}
 .exp p{margin:6px 0 4px;font-size:15.5px;line-height:1.75}
+.ol{margin:8px 0 4px;border-top:1px dashed var(--line);padding-top:8px}
+.oh{font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.oi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:3px 0;font-size:14.5px;line-height:1.6}
+.oi b{color:var(--bad);font-weight:700;white-space:nowrap}.oi.ok b{color:var(--ok)}.oi.ok span{font-weight:600}
 .vlink{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:var(--bad);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 #rst{position:fixed;inset:0;background:rgba(15,20,26,.55);display:none;z-index:60;align-items:center;justify-content:center;padding:16px}
 #rst.on{display:flex}
@@ -302,7 +306,7 @@ function show(){
     else if(r.done){fc+=" bad";fb=`✘ 正確答案是 (${q.ans})`}
     else{fc+=" try";fb="還不對，再想一次（還有一次機會）"}
     const vid=(r.done&&q.video)?`<a class="vlink" href="${esc(q.video)}" target="_blank" rel="noopener">▶ 看解題影片</a>`:"";
-    const ex=r.done&&q.exp?`<details class="exp" open><summary>💡 解析</summary><p>${esc(q.exp)}</p></details>`:"";
+    const ex=r.done&&q.exp?`<details class="exp" open><summary>💡 解析</summary><p>${esc(q.exp)}</p>${q.opt?`<div class="ol"><div class="oh">選項分析</div>${q.opt.map((o,i)=>{const c="ABCD"[i],ok=c===q.ans;return `<div class="oi ${ok?"ok":""}"><b>${ok?"✔":"✘"} (${c})</b><span>${esc(o)}</span></div>`}).join("")}</div>`:""}</details>`:"";
     $("qans").innerHTML=`<div class="opts">${opts}</div><div class="${fc}">${fb}</div>${ex}${vid}`;
   }
   if(cur==="wb"&&r.done){const w=WB[k];$("qans").insertAdjacentHTML("beforeend",`<div class="nm">${w&&w.mastered?"🎉 這題已連續答對 2 次，移出錯題本。":"再連續答對 "+(2-(w?w.streak:0))+" 次，就能把這題移出錯題本。"}</div>`)}
